@@ -25,6 +25,7 @@ import {
   openLeaderboardDialog,
   openRulesGuideDialog,
   openSettingsDialog,
+  openWelcomeTutorialDialog,
   openWinDialog,
 } from './ui/modals';
 import { formatBoardShareCard, formatShareCard } from './ui/shareCard';
@@ -522,22 +523,15 @@ function mountGameSession(session: GameViewSession): void {
   });
 }
 
-async function launchLesson(index: number, skipSkeleton = false): Promise<void> {
+async function launchLesson(index: number): Promise<void> {
   const lesson = TUTORIAL_LESSONS[index] ?? TUTORIAL_LESSONS[0];
-  const start = () => {
+  await withSkeleton(`LOADING LESSON ${lesson.stepNum}...`, async () => {
     mountGameSession({
       mode: 'lesson',
       level: lesson,
       lessonMeta: lesson,
       lessonIndex: index,
     });
-  };
-  if (skipSkeleton) {
-    start();
-    return;
-  }
-  await withSkeleton(`LOADING LESSON ${lesson.stepNum}...`, async () => {
-    start();
   });
 }
 
@@ -587,15 +581,26 @@ if (window.matchMedia) {
 }
 
 applyAppearance();
+renderHome();
 const isFirstRun =
   !save.tutorialSeen &&
   !save.tutorialDone &&
   Object.keys(save.campaign.bestMoves).length === 0 &&
   Object.keys(save.daily.records).length === 0 &&
   save.endless.solvedCount === 0;
-if (isFirstRun) {
-  void launchLesson(0, true);
-} else {
-  renderHome();
-}
-void splash.dismiss();
+void splash.dismiss().then(() => {
+  if (!isFirstRun || currentScreen !== 'home') return;
+  openWelcomeTutorialDialog(appRoot, {
+    onPlayTutorial: () => {
+      save = { ...save, tutorialSeen: true };
+      saveSaveData(save);
+      void launchLesson(0);
+    },
+    onSkipToHome: () => {
+      if (!save.tutorialSeen) {
+        save = { ...save, tutorialSeen: true };
+        saveSaveData(save);
+      }
+    },
+  });
+});

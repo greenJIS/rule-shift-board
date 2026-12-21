@@ -67,6 +67,77 @@ function createModalDialog(id: string, titleId: string, titleText: string): {
   return { dialog, body };
 }
 
+export interface WelcomeTutorialOptions {
+  onPlayTutorial: () => void;
+  onSkipToHome: () => void;
+}
+
+export function openWelcomeTutorialDialog(parent: HTMLElement, opts: WelcomeTutorialOptions): void {
+  const existing = parent.querySelector('#welcome-dialog') as HTMLDialogElement | null;
+  if (existing) existing.remove();
+
+  const { dialog, body } = createModalDialog('welcome-dialog', 'welcome-title', 'WELCOME TO RULE-SHIFT');
+  dialog.classList.add('welcome-dialog');
+
+  const chips = document.createElement('div');
+  chips.className = 'welcome-chips';
+  (['WRAP', 'PHASE', 'SLIDE', 'SPLIT'] as RuleKind[]).forEach((r) => {
+    const meta = RULE_META[r];
+    const badge = document.createElement('span');
+    badge.className = 'welcome-chip mono';
+    badge.dataset.rule = r;
+    badge.textContent = `${meta.symbol} ${meta.label}`;
+    chips.appendChild(badge);
+  });
+
+  const desc = document.createElement('p');
+  desc.className = 'welcome-desc';
+  desc.textContent =
+    'Push rule chips onto sockets to rewrite board physics live. Try the 4 quick interactive lessons or jump straight to Home.';
+
+  const actions = document.createElement('div');
+  actions.className = 'welcome-actions';
+
+  let choseTutorial = false;
+
+  const tutBtn = document.createElement('button');
+  tutBtn.type = 'button';
+  tutBtn.id = 'welcome-tutorial-btn';
+  tutBtn.className = 'primary-cta';
+  tutBtn.autofocus = true;
+  tutBtn.textContent = 'Play Interactive Tutorial →';
+  tutBtn.addEventListener('click', () => {
+    choseTutorial = true;
+    dialog.close();
+    opts.onPlayTutorial();
+  });
+
+  const skipBtn = document.createElement('button');
+  skipBtn.type = 'button';
+  skipBtn.id = 'welcome-skip-btn';
+  skipBtn.className = 'secondary-btn';
+  skipBtn.textContent = 'Go to Game Home';
+  skipBtn.addEventListener('click', () => {
+    dialog.close();
+  });
+
+  actions.appendChild(tutBtn);
+  actions.appendChild(skipBtn);
+
+  body.appendChild(chips);
+  body.appendChild(desc);
+  body.appendChild(actions);
+
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (!choseTutorial) {
+      opts.onSkipToHome();
+    }
+  });
+  parent.appendChild(dialog);
+  dialog.showModal();
+}
+
 export interface SettingsDialogHooks {
   getSettings: () => SettingsState;
   onUpdate: (patch: Partial<SettingsState>) => void;

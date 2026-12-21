@@ -1130,10 +1130,59 @@ dialog.app-dialog:modal {
 
 dialog.app-dialog::backdrop {
   background: rgba(5, 7, 18, 0.65);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+.welcome-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.welcome-chip {
+  padding: 6px 4px;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+}
+
+.welcome-chip[data-rule='WRAP'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.welcome-chip[data-rule='PHASE'] {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+.welcome-chip[data-rule='SLIDE'] {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.welcome-chip[data-rule='SPLIT'] {
+  border-color: var(--magenta);
+  color: var(--magenta);
+}
+
+.welcome-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .dialog-head {

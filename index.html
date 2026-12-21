@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-motion="smooth">
+<html lang="en" data-theme="light" data-motion="smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#070816" />
+    <meta name="theme-color" content="#eef3ff" />
     <meta name="description" content="Rule-Shift Board — 5x5 zero-text daily logic puzzle where pushing rule chips rewrites physics live." />
     <title>Rule-Shift Board</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070816'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%230ea5e9'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%238b5cf6'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23f59e0b'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23ec4899'/%3E%3C/svg%3E" />
@@ -11,7 +11,7 @@
       (function () {
         try {
           var raw = localStorage.getItem('rsb_save_v1');
-          var mode = raw ? (JSON.parse(raw).settings || {}).theme || 'auto' : 'auto';
+          var mode = raw ? (JSON.parse(raw).settings || {}).theme || 'light' : 'light';
           var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var resolved = mode === 'auto' ? (sysDark ? 'dark' : 'light') : mode;
           document.documentElement.setAttribute('data-theme', resolved === 'light' ? 'light' : 'dark');

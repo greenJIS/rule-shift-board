@@ -36,11 +36,12 @@ function createMemoryStorage(): Storage {
 }
 
 describe('persistence', () => {
-  it('recovers cleanly from corrupted JSON in storage', () => {
+  it('recovers cleanly from corrupted JSON in storage and defaults to light theme', () => {
     const storage = createMemoryStorage();
     storage.setItem('rsb_save_v1', '{broken json!!!');
     const data = loadSaveData(storage);
     expect(data).toEqual(createDefaultSaveData());
+    expect(data.settings.theme).toBe('light');
   });
 
   it('locks official score on first live daily win while allowing practice replay without overwriting official or streak', () => {

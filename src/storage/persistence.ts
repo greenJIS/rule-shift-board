@@ -65,7 +65,7 @@ export interface SaveData {
 export function createDefaultSaveData(): SaveData {
   return {
     settings: {
-      theme: 'auto',
+      theme: 'light',
       sound: true,
       inputMode: 'swipe-tap',
       motion: 'smooth',
